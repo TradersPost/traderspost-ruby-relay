@@ -26,6 +26,9 @@ module TradersPost
     # @api private
     class Calls
       LARGEST = 1 << 20
+      # A . or .. as a part of a path, also between encoded slashes, and %2e, which stands for a dot. They lead to
+      # another path, whatever the patterns of the app say.
+      ELSEWHERE = %r{%2e|(?:\A|[/\\]|%2f|%5c)\.\.?(?:\z|[/\\]|%2f|%5c)}i
       SENT_ON = { 'accept' => 'HTTP_ACCEPT', 'content-type' => 'CONTENT_TYPE',
                   'idempotency-key' => 'HTTP_IDEMPOTENCY_KEY' }.freeze
       SENT_BACK = %w[content-type retry-after x-request-id].freeze
@@ -62,9 +65,9 @@ module TradersPost
 
       private
 
-      # As the call came. In %2e there is a dot, and so a way to another path.
+      # `path` is as the call came.
       def allowed?(method, path)
-        !path.downcase.include?('%2e') && @allowed.any? { |allowed, pattern| method == allowed && path.match?(pattern) }
+        !path.match?(ELSEWHERE) && @allowed.any? { |allowed, pattern| method == allowed && path.match?(pattern) }
       end
 
       def body_of(request)
