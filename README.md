@@ -7,7 +7,7 @@ which calls the app may make, and runs your own code. You do not need it for an 
 You need Ruby 3.1 or newer. The gem is not on RubyGems yet, so your `Gemfile` says where it is:
 
 ```ruby
-gem 'traderspost-relay', git: 'https://github.com/TradersPost/traderspost-ruby-relay', branch: 'main'
+gem 'traderspost-relay', git: 'https://github.com/TradersPost/traderspost-ruby-relay', tag: 'v0.1.1'
 ```
 
 [`example/server.rb`](example/server.rb) is a whole server.
