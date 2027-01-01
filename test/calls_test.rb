@@ -18,6 +18,17 @@ class CallsTest < RelayTest
     assert_equal before, fake.calls.size
   end
 
+  def test_no_pattern_lets_a_call_lead_elsewhere
+    app = process(allowed: [['POST', '/v1/connection-accounts/[^/]+/orders']])
+    token = app.sign_in
+    assert_status 201, app.call('POST', '/v1/connection-accounts/a..b%2Fc/orders', token)
+    sent = fake.calls.size
+    %w[.. . %2E%2e a%2F.. ..%2fa a%5C..].each do |part|
+      assert_status 403, app.call('POST', "/v1/connection-accounts/#{part}/orders", token)
+    end
+    assert_equal sent, fake.calls.size
+  end
+
   def test_a_call_of_your_own_can_have_a_part_that_changes
     app = process
     assert_equal '{"id":"a b"}', app.call('GET', '/notes/a%20b', app.sign_in).body
