@@ -1,0 +1,21 @@
+AllCops:
+  NewCops: enable
+  SuggestExtensions: false
+  TargetRubyVersion: 3.1
+  Exclude:
+    - vendor/**/*
+
+Gemspec/DevelopmentDependencies:
+  Enabled: false
+Layout/LineLength:
+  Max: 120
+Style/Documentation:
+  Enabled: false
+Style/FrozenStringLiteralComment:
+  Enabled: false
+Metrics:
+  Enabled: false
+Naming/PredicateMethod:
+  AllowedMethods: [call, sleep]
+Style/OptionalBooleanParameter:
+  AllowedMethods: [respond_to_missing?, subscribe]
